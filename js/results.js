@@ -6,7 +6,7 @@
 // The map is a Google map (same as the play screen; our layers are image overlays in plain
 // longitude / latitude, which Google stretches evenly, app_plan.md §7).
 
-import { t, withElevation } from "./i18n.js";
+import { t, withElevation, locale } from "./i18n.js";
 import { loadGoogleMaps } from "./google.js";
 import { loadBundle, loadRegions, loadStripes, isUrban, loadImage } from "./data.js";
 import { drawStripes } from "./stripes.js";
@@ -414,9 +414,9 @@ function regionName(region) {
 }
 
 function formatNumber(value) {
-  return Math.round(value).toLocaleString("de-CH");
+  return Math.round(value).toLocaleString(locale());
 }
 
 function formatDecimal(value) {
-  return value.toLocaleString("de-CH", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return value.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }

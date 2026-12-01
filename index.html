@@ -14,7 +14,9 @@
        and the name of the app; on the play screen only a thin band -->
   <header class="site-header">
     <div id="stripes-band" class="stripes-band" role="img"></div>
-    <p class="site-title"><span data-text="app_name"></span></p>
+    <!-- The language dropdown at the right (js/main.js initLanguageChoice; start screen only) -->
+    <p class="site-title"><span data-text="app_name"></span>
+      <select id="language-select" class="language-select" hidden></select></p>
   </header>
 
   <!-- Start: introduction and choice of the place -->
@@ -123,6 +125,7 @@
       <details class="survey-more">
         <summary data-text="survey_more"></summary>
         <p data-text="survey_more_text"></p>
+        <p><a id="survey-study-link" href="study.html" data-text="survey_study"></a></p>
       </details>
       <p id="survey-question" class="survey-question"></p>
       <div id="survey-answers" class="survey-answers"></div>
@@ -185,9 +188,17 @@
   <!-- Text pages (info, methods, about) shown inside the app, so that «Zurück» returns to the
        screen that was open before (js/pages.js) -->
   <section id="screen-page" class="screen text-page" hidden>
-    <p><a id="page-back" href="#">← Zurück</a></p>
+    <p><a id="page-back" href="#" data-text="page_back"></a></p>
     <div id="page-content"></div>
   </section>
+
+  <!-- The detailed study information (study.html) as a window over the app, opened from the
+       question box (js/survey.js), closed with the cross, Esc or a tap beside it; the game is
+       not left (ethics application, 3.1). Outside the screens: a hidden screen would hide it. -->
+  <dialog id="study-dialog" class="study-dialog">
+    <button id="study-dialog-close" class="study-dialog-close" type="button">×</button>
+    <div id="study-dialog-content" class="study-dialog-content text-page"></div>
+  </dialog>
 
   <script src="settings.js"></script>
   <!-- Local file with the Google browser key (written by scripts/22_prototype_data.R, not in Git) -->

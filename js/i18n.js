@@ -1,13 +1,89 @@
-// Texts of the app in one file per language (lang/<language>.json; app_plan.md §10).
+// Texts of the app in one file per language (lang/<language>.json; app_plan.md §10, §27).
 // t("key") returns the text; {name} placeholders are filled from the second argument:
 //   t("play_title", { round: 2, rounds: 5 })  ->  "Runde 2 von 5"
 
 let texts = {};
 
-// Load the language file once, at start.
+// Where a language chosen in the dropdown of the start screen is remembered (this browser only).
+const LANGUAGE_KEY = "hitzesommer_language";
+
+// Number and date formats per language (Swiss formats; Italian as in Italy, with a decimal
+// comma like MeteoSvizzera, because it-CH writes a decimal point; English as in Britain).
+const LOCALES = { de: "de-CH", fr: "fr-CH", it: "it-IT", en: "en-GB" };
+
+// The language of this visit (app_plan.md §27), the first that applies:
+// 1. ?lang=xx in the address (the dropdown reloads the page with it; also for shared links),
+// 2. the language chosen earlier in this browser,
+// 3. the browser's language, if the app has it,
+// 4. German.
+// Only languages listed in settings.js (languages) count.
+export function chooseLanguage() {
+  const offered = window.APP_SETTINGS.languages;
+  const fromAddress = new URLSearchParams(window.location.search).get("lang");
+  if (offered.includes(fromAddress)) return fromAddress;
+
+  let remembered = null;
+  try {
+    remembered = window.localStorage.getItem(LANGUAGE_KEY);
+  } catch (error) {
+    // no local storage (e.g. blocked): just not remembered
+  }
+  if (offered.includes(remembered)) return remembered;
+
+  const browserLanguages = navigator.languages || [navigator.language || ""];
+  for (const browserLanguage of browserLanguages) {
+    const code = browserLanguage.slice(0, 2).toLowerCase();     // "fr-CH" -> "fr"
+    if (offered.includes(code)) return code;
+  }
+  return "de";
+}
+
+// The dropdown: remember the choice and reload the page in that language.
+export function switchLanguage(language) {
+  try {
+    window.localStorage.setItem(LANGUAGE_KEY, language);
+  } catch (error) {
+    // not remembered; the address below still sets the language for this visit
+  }
+  const address = new URL(window.location.href);
+  address.searchParams.set("lang", language);
+  window.location.href = address.toString();
+}
+
+// Load the texts once, at start. German is always loaded first; the file of another language
+// replaces its texts. A text that is missing in that file (or a missing file) stays German,
+// so the app works while a translation is incomplete.
 export async function loadTexts(language) {
-  const response = await fetch("lang/" + language + ".json");
-  texts = await response.json();
+  const german = await fetch("lang/de.json");
+  texts = await german.json();
+  if (language === "de") return;
+  try {
+    const response = await fetch("lang/" + language + ".json");
+    if (response.ok) Object.assign(texts, await response.json());
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Locale for numbers and dates in the language of the app, e.g. "de-CH".
+export function locale() {
+  return LOCALES[window.APP_SETTINGS.language] || "de-CH";
+}
+
+// A text page (info.html, methods.html, about.html, study.html) in the language of the app:
+// the translated copy is named with the language before ".html" (info.fr.html). Without a
+// translated copy the German page is used.
+export async function fetchPage(file) {
+  const language = window.APP_SETTINGS.language;
+  if (language !== "de") {
+    try {
+      const translated = await fetch(file.replace(/\.html$/, "." + language + ".html"));
+      if (translated.ok) return translated;
+    } catch (error) {
+      // fall back to German below
+    }
+  }
+  return fetch(file);
 }
 
 export function t(key, values = {}) {

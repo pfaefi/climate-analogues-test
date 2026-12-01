@@ -7,7 +7,7 @@
 // site for now), the box says so and appears after every game, so that testers can try it
 // and are still asked once the answers are stored.
 
-import { t } from "./i18n.js";
+import { t, fetchPage } from "./i18n.js";
 import { sendEvent } from "./events.js";
 import { surveyAnswered, rememberSurveyAnswered } from "./memory.js";
 
@@ -29,9 +29,11 @@ const QUESTION_2 = [
 
 let seenObserver = null;      // reports once per game that the box came into view
 
-// True while the answers go nowhere (no endpoint for the events).
+// True while the answers go nowhere: no endpoint for the events, or the demo for reviewers
+// (index.html?demo, js/demo.js). The box then says that nothing is stored, appears after every
+// game and does not remember an answer.
 function testMode() {
-  return window.APP_SETTINGS.events.endpoint === null;
+  return window.APP_SETTINGS.events.endpoint === null || window.APP_SETTINGS.demo === true;
 }
 
 // Show the box for a finished game (game is null when the game was skipped: no box).
@@ -40,11 +42,15 @@ export function showSurveyBox(place, game) {
   if (seenObserver !== null) seenObserver.disconnect();
   box.hidden = true;
   if (!window.APP_SETTINGS.survey.enabled || game === null) return;
-  if (!testMode() && surveyAnswered()) return;
+  // Asked once per device, except in test mode and in local tests (settings.js askAlways).
+  const askAlways = testMode() || window.APP_SETTINGS.survey.askAlways === true;
+  if (!askAlways && surveyAnswered()) return;
+  setUpStudyDialog();
 
-  // The order of the answers of question 1 is reversed at random for half of the games
-  // (people on phones more often pick the first answer; §24b).
-  game.survey = { reversed: Math.random() < 0.5 };
+  // The order of the answers is reversed at random for half of the games, for each question
+  // on its own (people on phones more often pick the first answer; §24b). Question 2 since
+  // 2026-11-27 (ethics application, Anhang 2).
+  game.survey = { reversed: [Math.random() < 0.5, Math.random() < 0.5] };
   document.getElementById("survey-test").hidden = !testMode();
   box.hidden = false;
   askQuestion1(place, game);
@@ -59,7 +65,7 @@ export function showSurveyBox(place, game) {
 }
 
 function askQuestion1(place, game) {
-  const answers = game.survey.reversed ? QUESTION_1.slice().reverse() : QUESTION_1;
+  const answers = game.survey.reversed[0] ? QUESTION_1.slice().reverse() : QUESTION_1;
   showQuestion(1, t("survey_q1", { place: place.phrase }), answers, value => {
     sendAnswer(place, game, 1, value);
     if (!testMode()) rememberSurveyAnswered();
@@ -68,7 +74,8 @@ function askQuestion1(place, game) {
 }
 
 function askQuestion2(place, game) {
-  showQuestion(2, t("survey_q2"), QUESTION_2, value => {
+  const answers = game.survey.reversed[1] ? QUESTION_2.slice().reverse() : QUESTION_2;
+  showQuestion(2, t("survey_q2"), answers, value => {
     sendAnswer(place, game, 2, value);
     showThanks();
   });
@@ -107,7 +114,7 @@ function sendAnswer(place, game, question, value) {
     bundle: place.cell.bundle,
     question: question,
     answer: value,
-    reversed: question === 1 ? game.survey.reversed : null,
+    reversed: game.survey.reversed[question - 1],
     pano_ids: game.results.map(r => r.pano.pano_id),
     region_ids: game.results.map(r => r.pano.region_id),
     points: geoPoints,
@@ -115,4 +122,53 @@ function sendAnswer(place, game, question, value) {
     detail_before: game.detailShown === true,
     games_on_device: game.gamesOnDevice
   });
+}
+
+// «Ausführliche Studieninformation» under «Mehr dazu» (level 3 of the information in the
+// ethics application, 3.1): the text of study.html in a window over the app, closed with the
+// cross, Esc or a tap beside the window. The game and the answers stay as they are.
+let studyReady = false;
+
+function setUpStudyDialog() {
+  if (studyReady) return;
+  studyReady = true;
+  const dialog = document.getElementById("study-dialog");
+  const closeButton = document.getElementById("study-dialog-close");
+  closeButton.setAttribute("aria-label", t("study_close"));
+  dialog.setAttribute("aria-label", t("survey_study"));
+
+  document.getElementById("survey-study-link").addEventListener("click", event => {
+    event.preventDefault();
+    openStudy(dialog);
+  });
+  closeButton.addEventListener("click", () => dialog.close());
+  // A tap on the dark area beside the window: the event target is the dialog itself (its
+  // content lies in an inner element that fills the whole window).
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+  // A link in the text (e.g. «Über das Projekt») closes the window; pages.js then opens the
+  // page inside the app as usual.
+  document.getElementById("study-dialog-content").addEventListener("click", event => {
+    if (event.target.closest("a") !== null) dialog.close();
+  });
+}
+
+async function openStudy(dialog) {
+  try {
+    // The text of the page: its <section>, without its own «← Zurück» link (first paragraph).
+    const response = await fetchPage("study.html");      // study.fr.html etc. if translated
+    const html = await response.text();
+    const page = new DOMParser().parseFromString(html, "text/html");
+    const section = page.querySelector("section");
+    section.querySelector("p").remove();
+    const content = document.getElementById("study-dialog-content");
+    content.replaceChildren(...section.childNodes);
+    dialog.showModal();
+    content.scrollTop = 0;
+  } catch (error) {
+    // Without the window, the page opens on its own in a new tab (the game stays open).
+    console.error(error);
+    window.open("study.html", "_blank", "noopener");
+  }
 }

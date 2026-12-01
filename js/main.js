@@ -1,7 +1,7 @@
 // The app: three screens (start, play, results; app_plan.md §10) and the detail screen of the
 // results (js/detail.js). Only one is visible at a time.
 
-import { loadTexts, fillTexts, t } from "./i18n.js";
+import { loadTexts, fillTexts, t, chooseLanguage, switchLanguage } from "./i18n.js";
 import { initStart, refreshStartMap } from "./start.js";
 import { startPlay } from "./play.js";
 import { showResultsScreen } from "./results.js";
@@ -11,6 +11,7 @@ import { sendEvent } from "./events.js";
 import { offerLogDownload, countGame } from "./memory.js";
 import { initPages } from "./pages.js";
 import { drawBanner } from "./banner.js";
+import { loadDemoGame } from "./demo.js";
 
 let currentPlace = null;      // the place of the last game or results (for «Nochmals spielen»)
 let currentGame = null;       // the last game (null if skipped), for the detail screen
@@ -18,6 +19,7 @@ let currentScreen = "start";  // the visible screen (a text page returns to it)
 
 function showScreen(name) {
   currentScreen = name;
+  document.body.dataset.screen = name;     // CSS: the language dropdown only on the start screen
   for (const screen of document.querySelectorAll(".screen")) {
     screen.hidden = screen.id !== "screen-" + name;
   }
@@ -75,10 +77,33 @@ function showResults(place, game = null) {
   showSurveyBox(place, game);
 }
 
+// The language dropdown at the top right of the start screen (app_plan.md §27): one option per
+// language of settings.js, shown as «DE», «FR», ...; a change reloads the app in that language.
+// Hidden while only one language is offered.
+function initLanguageChoice() {
+  const select = document.getElementById("language-select");
+  const languages = window.APP_SETTINGS.languages;
+  if (languages.length < 2) return;
+  for (const language of languages) {
+    const option = document.createElement("option");
+    option.value = language;
+    option.textContent = language.toUpperCase();
+    select.append(option);
+  }
+  select.value = window.APP_SETTINGS.language;
+  select.setAttribute("aria-label", t("language_choice"));
+  select.addEventListener("change", () => switchLanguage(select.value));
+  select.hidden = false;
+}
+
 async function main() {
+  // The language first: the other modules read it (texts, region names, Google, search).
+  window.APP_SETTINGS.language = chooseLanguage();
+  document.documentElement.lang = window.APP_SETTINGS.language;
   await loadTexts(window.APP_SETTINGS.language);
   document.title = t("page_title");
   fillTexts();
+  initLanguageChoice();
   drawBanner();
   initStart(startGame, place => showResults(place));
   for (const button of document.querySelectorAll(".back-to-start")) {
@@ -95,6 +120,12 @@ async function main() {
   initPages(showScreen, () => currentScreen);
   offerLogDownload();
   showScreen("start");
+  // index.html?demo: the results of the example game for Zürich (js/demo.js); if its data
+  // cannot be loaded, the start screen stays.
+  if (window.APP_SETTINGS.demo) {
+    const demo = await loadDemoGame();
+    if (demo !== null) showResults(demo.place, demo.game);
+  }
 }
 
 main();

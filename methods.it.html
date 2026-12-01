@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metodi e limiti</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!--
+    Italian translation of methods.html (app_plan.md §27), made by Claude on 2026-12-01 from the
+    German page as of that day. The German page is the original: when it changes, change this
+    page too. Inside the app, js/pages.js loads this page instead of methods.html when the
+    language is Italian.
+  -->
+  <section class="screen text-page">
+    <p><a href="index.html?lang=it">← Indietro</a></p>
+    <h1>Metodi e limiti</h1>
+
+    <h2>La domanda</h2>
+    <p>Dove nel mondo la temperatura e le precipitazioni che hai vissuto nell’estate 2026 nel tuo luogo in Svizzera
+    sono oggi ordinarie? In altre parole: dove corrispondono oggi all’incirca alla media a lungo termine? Per
+    rispondere confrontiamo l’estate 2026 osservata (da giugno ad agosto) di ogni luogo della Svizzera con le estati
+    1991–2020 di tutte le terre emerse al di fuori dei tropici. Usiamo solo dati misurati, non modelli climatici né
+    scenari.</p>
+
+    <h2>Dati</h2>
+    <ul>
+      <li><b>Il tuo luogo:</b> dati su griglia di MeteoSvizzera (analisi climatologiche spaziali, 1 × 1 km): medie
+      mensili della temperatura
+      (<a href="https://www.meteoswiss.admin.ch/dam/jcr:33e26211-9937-4f80-80a3-09cfe54663bc/ProdDoc_TabsM.pdf" target="_blank" rel="noopener">TabsM</a>)
+      e somme mensili delle precipitazioni
+      (<a href="https://www.meteoswiss.admin.ch/dam/jcr:d4f53a4a-d7f4-4e1e-a594-8ff4bfd1aca5/ProdDoc_RhiresM.pdf" target="_blank" rel="noopener">RhiresM</a>;
+      <a href="https://opendatadocs.meteoswiss.ch/c-climate-data/c3-ground-based-climate-data" target="_blank" rel="noopener">dati</a>).
+      Ogni luogo rappresenta la cella di 1 km in cui si trova. I valori del 2026 provengono dai dati mensili
+      provvisori; ricalcoleremo non appena sarà disponibile l’archivio definitivo (febbraio 2027).</li>
+      <li><b>Regioni analoghe nel mondo:</b> CHELSA, versione 2.1 (temperatura media mensile «tas» e somma delle
+      precipitazioni «pr», circa 1 × 1 km; Karger et al. 2017, 2021;
+      <a href="https://chelsa-climate.org/datasets/chelsa_monthly" target="_blank" rel="noopener">dati</a>),
+      estati 1991–2020. Nell’emisfero australe vale come estate il periodo da dicembre a febbraio.</li>
+      <li><b>Regioni analoghe in Svizzera e appena oltre il confine:</b> dati di MeteoSvizzera, perché CHELSA è
+      troppo caldo di circa 0,7 °C nell’Altopiano svizzero; al margine di questa zona i due set di dati si fondono
+      gradualmente l’uno nell’altro su 5 km.</li>
+    </ul>
+
+    <h2>Metodi</h2>
+    <p>Il procedimento si compone di due parti. Prima cerchiamo le regioni analoghe con metodi statistici. Le regioni
+    analoghe sono le regioni del mondo in cui il clima dell’estate 2026 del luogo scelto in Svizzera («il tuo
+    luogo») corrisponde oggi alla media a lungo termine. In un secondo passo scegliamo immagini adatte dalle regioni
+    analoghe per il gioco.</p>
+
+    <h2>Come troviamo le regioni analoghe</h2>
+    <p>Consideriamo due grandezze: la temperatura media e la somma delle precipitazioni da giugno ad agosto. Una
+    cella di 1 km fa parte di una regione analoga se l’estate 2026 del tuo luogo vi soddisfa due criteri:</p>
+    <ol>
+      <li>La temperatura e le precipitazioni si trovano entrambe nella metà centrale delle estati 1991–2020 di quel
+      luogo (statisticamente: all’incirca tra il 25° e il 75° percentile).</li>
+      <li>Anche la <i>combinazione</i> di temperatura e precipitazioni non vi è insolita. Statisticamente calcoliamo
+      la distanza di Mahalanobis dalle estati 1991–2020 di quel luogo e la convertiamo in una dissimilarità
+      «sigma» (Mahony et al. 2017; come in King et al. 2024, con la dispersione delle estati in ciascuna cella di
+      1 km). Deve essere inferiore a 0,674; anche questo valore corrisponde alla metà centrale.</li>
+    </ol>
+    <p>Tralasciamo le zone contigue di meno di 25 km²: non compaiono né sulla carta, né nelle immagini, né nei punti
+    clima. Le zone prendono il nome di regioni (cantoni, stati federati, province; dati di Natural Earth). Alla fine
+    di ogni partita vedi una carta su cui sono segnate tutte le regioni analoghe.</p>
+    <p>Per mantenere il calcolo fattibile, abbiamo raggruppato le circa 47.000 celle (1 × 1 km) della Svizzera in
+    gruppi con un’estate 2026 quasi uguale: all’interno di un gruppo la temperatura differisce al massimo di 0,1 °C
+    e le precipitazioni di circa il 3 %. La ricerca usa il valore medio del gruppo.</p>
+
+    <h2>Le immagini stradali</h2>
+    <p>Le immagini sono riprese di Google Street View scelte a caso dalle regioni analoghe del tuo luogo: solo
+    riprese ufficiali di Google, e solo dell’estate locale (da giugno a settembre, nell’emisfero australe da
+    dicembre a marzo). Usiamo solo immagini attorno alle quali, entro 250 m, meno di un quinto della superficie è
+    edificato (dati di ESA WorldCover). Così compaiono villaggi e frazioni, ma non città, perché lì il clima del
+    luogo è difficilmente riconoscibile.</p>
+    <p>Ogni turno mostra un’immagine di un’altra regione. Alcune regioni (per esempio negli Stati Uniti) hanno
+    molte più immagini di Street View di altre. Perché la selezione resti equilibrata, estraiamo prima una regione
+    e solo dopo un’immagine al suo interno. La probabilità di una regione è proporzionale a √(superficie della sua
+    regione analoga) × √(numero delle sue immagini): le regioni grandi e quelle con molte immagini vengono estratte
+    più spesso, ma meno di quanto corrisponderebbe alla loro superficie o al loro numero di immagini. Poiché
+    vogliamo mostrarti regioni analoghe il più varie possibile, di continenti diversi, dopo ogni turno diminuisce la
+    probabilità delle regioni di un continente già apparso (a un quinto) e delle regioni a meno di 1000 km da
+    un’immagine già mostrata (a un decimo). Il tuo browser ricorda le immagini che hai già visto ed evita per quanto
+    possibile di mostrartele di nuovo nelle partite successive.</p>
+    <p>In Cina non ci sono immagini di Street View, ma per alcuni luoghi in Svizzera ci sono comunque regioni
+    analoghe in quel Paese. Le vedi sulla carta alla fine della partita.</p>
+
+    <h2>I punti</h2>
+    <p>In ogni turno ottieni fino a 5000 punti per il luogo, a seconda della distanza tra il tuo tentativo e il
+    luogo della ripresa: 5000 × e<sup>−distanza / 2000 km</sup>. A questi si aggiungono fino a 5000 punti clima:
+    tutti i punti se il tuo tentativo si trova in una qualsiasi regione analoga (in Svizzera e dintorni con la
+    precisione di 1 km, altrove in blocchi di circa 8 km di cui almeno un terzo appartiene a una regione analoga).
+    Al di fuori delle regioni analoghe ottieni tanto meno punti quanto più la tua estate 2026 si discosta dalle
+    estati normali 1991–2020 nel luogo indicato (statisticamente la stessa dissimilarità sigma di sopra, su una
+    griglia di circa 8 km, anche nei tropici): 5000 × e<sup>−(sigma − 0,674)</sup>. In mare non ci sono punti
+    clima; un tentativo fino a circa 15 km dalla costa conta per la cella di terra più vicina.</p>
+    <p>Dopo ogni turno vedi un confronto dell’estate 2026 nel tuo luogo con il clima estivo medio del luogo che hai
+    indicato. Per questo prendiamo la temperatura media e le precipitazioni medie delle estati 1991–2020 in quel
+    luogo dai dati CHELSA. Solo il tuo browser salva il tuo record di punti; non viene trasmesso a nessun
+    server.</p>
+
+    <h2>Altri dettagli</h2>
+    <ul>
+      <li><b>Normale</b> significa sempre: media delle estati 1991–2020.</li>
+      <li><b>Precipitazioni:</b> i pluviometri non raccolgono tutte le precipitazioni, soprattutto in montagna. Il
+      set di dati CHELSA è corretto per questo, quello di MeteoSvizzera no. Perché i due set di dati siano
+      confrontabili, correggiamo allo stesso modo i valori di MeteoSvizzera (circa dal +3 al +5 % in pianura fino al
+      +35 % a 2500 m). Le quantità in millimetri nel gioco possono quindi differire dai valori ufficiali di
+      MeteoSvizzera; la quota del valore normale (in %) è però la stessa.</li>
+      <li>I <b>giorni di canicola</b> (temperatura massima di almeno 30 °C) e le <b>notti tropicali</b>
+      (temperatura minima di almeno 20 °C) sono indicati a titolo informativo con i risultati del gioco, perché
+      nell’estate 2026 i record precedenti sono stati ampiamente superati in molti luoghi della Svizzera. La ricerca
+      delle regioni analoghe non usa queste grandezze, perché variano molto su brevi distanze, e in molti luoghi
+      (per esempio in quota) la maggior parte delle estati non ha né giorni di canicola né notti tropicali.</li>
+      <li><b>Indicatore caldo-secco (grafico a barre con i risultati del gioco):</b> per ogni estate 1961–2026 la
+      temperatura e le precipitazioni vengono confrontate con le estati 1991–2020 dello stesso luogo (in deviazioni
+      standard), sommate con lo stesso peso e standardizzate di nuovo. Valori alti significano caldo e povero di
+      precipitazioni. L’indicatore è relativo allo stato normale proprio di ogni luogo. Scostamenti di segno opposto
+      si compensano, cioè un’estate molto calda, ma anche molto umida, può apparire media. L’indicatore non misura né
+      l’umidità del suolo né i danni e non corrisponde a nessun periodo di ritorno. I colori sono saturi oltre
+      ±2,5 deviazioni standard, le altezze delle barre mostrano i valori completi. L’indicatore si basa sui dati su
+      griglia di MeteoSvizzera (TabsM, RhiresM); non abbiamo quantificato i possibili effetti dei cambiamenti della
+      rete di misura dal 1961.</li>
+    </ul>
+
+    <h2>Limiti</h2>
+    <ul>
+      <li><b>Un’estate, non un clima:</b> le regioni analoghe mostrano dove un’estate come il 2026 è oggi
+      ordinaria. Non è la stessa cosa del «tuo clima del futuro»; il riscaldamento andrà oltre il 2026.</li>
+      <li><b>Città e campagna:</b> i dati su griglia descrivono il clima regionale al di fuori delle città. In un
+      centro urbano l’estate è stata probabilmente ancora più calda, soprattutto di notte. Se almeno la metà della
+      cella di 1 km che hai scelto in Svizzera («il tuo luogo») è edificata (ESA WorldCover), l’app lo segnala.</li>
+      <li><b>Montagna:</b> sopra i 1500 m circa i valori si basano su poche stazioni di misura. Sulle cime e sulle
+      creste ci sono spesso solo regioni analoghe molto piccole, e molte di esse vengono escluse dalla regola dei
+      25 km² (vedi sopra). Per luoghi di questo tipo possiamo mostrare solo regioni lontane o nessuna, e nessuna
+      immagine.</li>
+      <li><b>CHELSA non è ovunque altrettanto buono:</b> per esempio nell’ovest arido degli Stati Uniti (p. es.
+      Utah, Nevada) i dati si discostano nettamente dalle stazioni di misura. Lì le regioni analoghe sono più
+      incerte. Abbiamo tralasciato tre mesi di precipitazioni errati di CHELSA (giugno e agosto 2015, febbraio
+      2016).</li>
+      <li><b>Effetto non studiato:</b> non abbiamo studiato come confronti di questo tipo influenzino la
+      percezione dei cambiamenti climatici.</li>
+    </ul>
+
+    <h2>Fonti e licenze</h2>
+    <ul class="small-list">
+      <li>Dati climatici per la Svizzera: MeteoSvizzera, analisi climatologiche spaziali TabsM e RhiresM (Open
+      Government Data;
+      <a href="https://opendatadocs.meteoswiss.ch/c-climate-data/c3-ground-based-climate-data" target="_blank" rel="noopener">opendatadocs.meteoswiss.ch</a>).</li>
+      <li>Dati climatici mondiali: Karger, D. N. et al. (2017): Climatologies at high resolution for the earth's
+      land surface areas. Scientific Data 4, 170122,
+      <a href="https://doi.org/10.1038/sdata.2017.122" target="_blank" rel="noopener">doi:10.1038/sdata.2017.122</a>.
+      Dati: Karger, D. N. et al. (2021): Climatologies at high resolution for the earth's land surface areas,
+      CHELSA V2.1. EnviDat,
+      <a href="https://doi.org/10.16904/envidat.228.v2.1" target="_blank" rel="noopener">doi:10.16904/envidat.228.v2.1</a>. CC0.</li>
+      <li>Metodo della dissimilarità sigma: Mahony, C. R., Cannon, A. J., Wang, T., Aitken, S. N. (2017): A closer
+      look at novel climates: new methods and insights at continental to landscape scales. Global Change Biology 23,
+      3934–3955,
+      <a href="https://doi.org/10.1111/gcb.13645" target="_blank" rel="noopener">doi:10.1111/gcb.13645</a>.
+      King, A. D., Harrington, L. J., Hawkins, E. et al. (2024): Emergence of multivariate climate change signals.
+      Environmental Research Letters 19, 094018,
+      <a href="https://doi.org/10.1088/1748-9326/ad677f" target="_blank" rel="noopener">doi:10.1088/1748-9326/ad677f</a>.</li>
+      <li>Copertura del suolo: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+      processed by ESA WorldCover consortium (CC BY 4.0;
+      <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank" rel="noopener">doi:10.5281/zenodo.7254221</a>).</li>
+      <li>Regioni e Paesi: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (pubblico dominio).</li>
+      <li>Carta della Svizzera e ricerca di luoghi: ©swisstopo.</li>
+      <li>Immagini stradali e carte del mondo: Google.</li>
+      <li>Libreria cartografica: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> (licenza BSD).</li>
+    </ul>
+  </section>
+</body>
+</html>

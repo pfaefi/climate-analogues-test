@@ -6,6 +6,7 @@
 // the results, the map and the scroll position unchanged.
 
 import { drawPageStripes } from "./stripes.js";
+import { fetchPage } from "./i18n.js";
 
 const PAGES = ["info.html", "methods.html", "about.html"];
 
@@ -37,7 +38,8 @@ export function initPages(show, current) {
 
 async function openPage(file, screen) {
   // The text of the page: its <section>, without its own «← Zurück» link (first paragraph).
-  const response = await fetch(file);
+  // In the language of the app if a translated copy exists (info.fr.html), else German.
+  const response = await fetchPage(file);
   const html = await response.text();
   const page = new DOMParser().parseFromString(html, "text/html");
   const section = page.querySelector("section");

@@ -4,8 +4,12 @@
 
 export function sendEvent(name, data = {}) {
   const endpoint = window.APP_SETTINGS.events.endpoint;
-  const event = { event: name, time: new Date().toISOString().slice(0, 10), ...data };
-  if (endpoint === null) {
+  // Every event carries the language of the app (the questions must mean the same in every
+  // language; app_plan.md §27).
+  const event = { event: name, time: new Date().toISOString().slice(0, 10),
+                  lang: window.APP_SETTINGS.language, ...data };
+  // The demo for reviewers (index.html?demo) never sends anything.
+  if (endpoint === null || window.APP_SETTINGS.demo === true) {
     console.debug("event (not sent):", event);
     return;
   }

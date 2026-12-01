@@ -9,7 +9,7 @@
 // outside the tropics come from the bundle's world images of script 23 (any analogue share in
 // an 8 km block), in the tropics from detail/tropics/bundle_<n>.json (script 43).
 
-import { t, withElevation } from "./i18n.js";
+import { t, withElevation, locale } from "./i18n.js";
 import { loadGoogleMaps } from "./google.js";
 import { fetchProduct, loadRegions } from "./data.js";
 import { imagePixels, MIDDLE_MAP, makeEnlargeButton, enlargeMap } from "./results.js";
@@ -431,5 +431,5 @@ function formatDate(date) {
 }
 
 function formatNumber(value) {
-  return Math.round(value).toLocaleString("de-CH");
+  return Math.round(value).toLocaleString(locale());
 }

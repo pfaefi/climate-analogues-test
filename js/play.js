@@ -9,15 +9,15 @@
 // map provider (maps_and_imagery.md §4). Each map object is made once and reused, because
 // every new map or panorama object counts as a (billed) load.
 
-import { t } from "./i18n.js";
+import { t, locale } from "./i18n.js";
 import { loadGoogleMaps } from "./google.js";
 import { loadPool, loadRegions, loadBundle, regionAt } from "./data.js";
 import { sendEvent } from "./events.js";
 import { shownImages, rememberGame } from "./memory.js";
 import { climateOfGuess, climateDirection } from "./climate.js";
 
-const MAX_POINTS = 5000;
-const SCALE_KM = 2000;
+export const MAX_POINTS = 5000;
+export const SCALE_KM = 2000;
 
 let game = null;           // the running game
 let streetView = null;     // Google objects, made once
@@ -377,7 +377,7 @@ async function confirmGuess() {
 }
 
 // Great-circle distance in km (haversine formula, as great_circle_km() in R/analogues.R).
-function distanceKm(lat1, lon1, lat2, lon2) {
+export function distanceKm(lat1, lon1, lat2, lon2) {
   const toRad = Math.PI / 180;
   const dLat = (lat2 - lat1) * toRad;
   const dLon = (lon2 - lon1) * toRad;
@@ -448,7 +448,7 @@ function nextRound() {
   if (game.roundIndex < game.rounds.length) {
     startRound();
   } else {
-    sendEvent("game_finished", { bundle: game.place.cell.bundle, points: totalPoints() });
+    sendGameFinished();
     onFinished(game);
   }
 }
@@ -478,12 +478,31 @@ function formatDate(date) {
 }
 
 function formatNumber(value) {
-  return value.toLocaleString("de-CH");
+  return value.toLocaleString(locale());
 }
 
 // "1 Punkt", "1'237 Punkte"
 function pointsText(points) {
   return points === 1 ? t("points_one") : t("points_many", { points: formatNumber(points) });
+}
+
+// The event at the end of a game, with the five rounds in it (ethics application, Anhang 2):
+// without any game or device id, the single «guess_made» events cannot be put together to one
+// game, so the rounds are sent here again, as one list per field in the order of the rounds
+// (e.g. guess_lats [47.4, 44.8, ...]). Guesses rounded to 0.1 degree, as in «guess_made».
+function sendGameFinished() {
+  const results = game.results;
+  sendEvent("game_finished", {
+    bundle: game.place.cell.bundle,
+    points: totalPoints(),
+    pano_ids: results.map(r => r.pano.pano_id),
+    region_ids: results.map(r => r.pano.region_id),
+    guess_lats: results.map(r => Math.round(r.guess.lat * 10) / 10),
+    guess_lons: results.map(r => Math.round(r.guess.lon * 10) / 10),
+    distances_km: results.map(r => Math.round(r.distance)),
+    round_points: results.map(r => r.points),
+    round_climate_points: results.map(r => r.climate.points)
+  });
 }
 
 // Distance points and climate points of all rounds so far.
@@ -520,7 +539,7 @@ export function climateSentence(climate, place, guessRegion = null) {
 }
 
 function formatDecimal(value) {
-  return value.toLocaleString("de-CH", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return value.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
 function showLoading(loading) {

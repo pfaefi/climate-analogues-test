@@ -6,7 +6,13 @@
 const RUNS_LOCALLY = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 
 window.APP_SETTINGS = {
-  // Language of the texts (file lang/<language>.json). French, Italian, English follow later.
+  // Languages offered in the dropdown of the start screen (app_plan.md §27; texts in
+  // lang/<language>.json, missing texts stay German). Until the translations exist, the other
+  // languages are offered only on this PC; with one language the dropdown is hidden.
+  languages: RUNS_LOCALLY ? ["de", "fr", "it", "en"] : ["de"],
+
+  // Language of this visit: set at start by chooseLanguage() in js/i18n.js (address ?lang=xx,
+  // earlier choice, browser language, else German). Read it, do not set it here.
   language: "de",
 
   // Folder with the data products of scripts 23, 27 and 28 (relative to index.html).
@@ -32,6 +38,11 @@ window.APP_SETTINGS = {
     endpoint: RUNS_LOCALLY ? "events" : null
   },
 
+  // Demo for reviewers (app_plan.md §28): the address index.html?demo opens the results of a
+  // fixed example game for Zürich with the question box (js/demo.js). Nothing is sent or
+  // remembered then. Set from the address, do not change it here.
+  demo: new URLSearchParams(window.location.search).has("demo"),
+
   // Test hooks for the browser console (window.appDebug); always false for visitors.
   debug: false,
 
@@ -39,7 +50,11 @@ window.APP_SETTINGS = {
   // while events.endpoint is null (public test site, until data protection and ethics are
   // clarified) it runs as a test: it says that nothing is stored, and it appears after every
   // game. false switches it off everywhere.
+  // askAlways: the box appears after every game even when this browser has already answered
+  // question 1 (otherwise it is asked once per device). True only on this PC, for tests
+  // (user, 2026-11-27); the answers are still sent to the local server.
   survey: {
-    enabled: true
+    enabled: true,
+    askAlways: RUNS_LOCALLY
   }
 };

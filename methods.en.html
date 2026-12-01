@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methods and limitations</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!--
+    English translation of methods.html (app_plan.md §27), made by Claude on 2026-12-01 from the
+    German page as of that day. The German page is the original: when it changes, change this
+    page too. Inside the app, js/pages.js loads this page instead of methods.html when the
+    language is English.
+  -->
+  <section class="screen text-page">
+    <p><a href="index.html?lang=en">← Back</a></p>
+    <h1>Methods and limitations</h1>
+
+    <h2>The question</h2>
+    <p>Where in the world are the temperature and precipitation that you experienced at your place in Switzerland in
+    the summer of 2026 ordinary today? In other words: where do they correspond roughly to the long-term average
+    today? To answer this, we compare the observed summer of 2026 (June to August) of every place in Switzerland
+    with the summers 1991–2020 of all land areas outside the tropics. We use measured data only, no climate models
+    or scenarios.</p>
+
+    <h2>Data</h2>
+    <ul>
+      <li><b>Your place:</b> grid data from MeteoSwiss (spatial climate analyses, 1 × 1 km): monthly mean
+      temperature
+      (<a href="https://www.meteoswiss.admin.ch/dam/jcr:33e26211-9937-4f80-80a3-09cfe54663bc/ProdDoc_TabsM.pdf" target="_blank" rel="noopener">TabsM</a>)
+      and monthly precipitation totals
+      (<a href="https://www.meteoswiss.admin.ch/dam/jcr:d4f53a4a-d7f4-4e1e-a594-8ff4bfd1aca5/ProdDoc_RhiresM.pdf" target="_blank" rel="noopener">RhiresM</a>;
+      <a href="https://opendatadocs.meteoswiss.ch/c-climate-data/c3-ground-based-climate-data" target="_blank" rel="noopener">data</a>).
+      Each place stands for the 1 km cell in which it lies. The values for 2026 come from the provisional monthly
+      data; we will recalculate as soon as the definitive archive is available (February 2027).</li>
+      <li><b>Analogue regions worldwide:</b> CHELSA, version 2.1 (monthly mean temperature “tas” and precipitation
+      total “pr”, about 1 × 1 km; Karger et al. 2017, 2021;
+      <a href="https://chelsa-climate.org/datasets/chelsa_monthly" target="_blank" rel="noopener">data</a>),
+      summers 1991–2020. In the southern hemisphere, December to February counts as summer.</li>
+      <li><b>Analogue regions in Switzerland and just beyond the border:</b> data from MeteoSwiss, because CHELSA is
+      about 0.7 °C too warm in the Swiss lowlands; at the edge of this area, the two datasets blend smoothly into
+      each other over 5 km.</li>
+    </ul>
+
+    <h2>Methods</h2>
+    <p>The procedure has two parts. First, we use statistical methods to find the analogue regions. Analogue
+    regions are the regions of the world where the summer climate of 2026 at the chosen place in Switzerland
+    (“your place”) corresponds to the long-term average today. In a second step, we choose suitable images from the
+    analogue regions for the game.</p>
+
+    <h2>How we find the analogue regions</h2>
+    <p>We look at two quantities: the mean temperature and the precipitation total from June to August. A 1 km cell
+    belongs to an analogue region if the summer of 2026 at your place meets two criteria there:</p>
+    <ol>
+      <li>Temperature and precipitation both lie in the middle half of the local summers 1991–2020 (statistically:
+      roughly between the 25th and the 75th percentile).</li>
+      <li>The <i>combination</i> of temperature and precipitation is not unusual there either. Statistically, we
+      calculate the Mahalanobis distance to the local summers 1991–2020 and convert it into a “sigma”
+      dissimilarity (Mahony et al. 2017; as in King et al. 2024, with the spread of the summers in each 1 km cell).
+      It must be smaller than 0.674; this value, too, stands for the middle half.</li>
+    </ol>
+    <p>We leave out contiguous areas smaller than 25 km²: they appear neither on the map nor in the images or the
+    climate points. The areas are named after regions (cantons, states, provinces; data from Natural Earth). At the
+    end of each game you see a map on which all analogue regions are marked.</p>
+    <p>To keep the calculation feasible, we grouped the roughly 47,000 cells (1 × 1 km) of Switzerland into groups
+    with an almost identical summer of 2026: within a group, the temperature differs by at most 0.1 °C and the
+    precipitation by about 3 %. The search uses the mean value of the group.</p>
+
+    <h2>The street images</h2>
+    <p>The images are randomly chosen Google Street View captures from the analogue regions of your place: only
+    official Google captures, and only from the local summer (June to September, in the southern hemisphere
+    December to March). We only use images where less than a fifth of the area within 250 m is built up (data from
+    ESA WorldCover). This way villages and hamlets appear, but not towns, because the climate of the place is hardly
+    recognisable there.</p>
+    <p>Each round shows an image from a different region. Some regions (for example in the USA) have many more
+    Street View images than others. To keep the selection balanced, we first draw a region and only then an image
+    within it. A region’s chance is proportional to √(area of its analogue region) × √(number of its images): large
+    regions and regions with many images come up more often, but less so than their area or number of images would
+    suggest. Because we want to show you analogue regions as varied as possible, from different continents, after
+    each round the chance drops for regions on a continent that has already come up (to a fifth) and for regions
+    less than 1000 km from an image already shown (to a tenth). Your browser remembers the images you have already
+    seen and avoids showing them again in your next games where possible.</p>
+    <p>There are no Street View images in China, but for some places in Switzerland there are analogue regions
+    there. You see them on the map at the end of the game.</p>
+
+    <h2>The points</h2>
+    <p>In each round you get up to 5000 points for the place, depending on the distance between your guess and the
+    place where the image was taken: 5000 × e<sup>−distance / 2000 km</sup>. On top of this come up to 5000
+    climate points: full points if your guess lies in any analogue region (in and around Switzerland to within
+    1 km, elsewhere in blocks of about 8 km of which at least a third belongs to an analogue region). Outside the
+    analogue regions you get fewer points the more your summer of 2026 differs from the normal summers 1991–2020 at
+    the place you guessed (statistically the same sigma dissimilarity as above, on a grid of about 8 km, also in
+    the tropics): 5000 × e<sup>−(sigma − 0.674)</sup>. There are no climate points in the sea; a guess up to about
+    15 km off the coast counts for the nearest land cell.</p>
+    <p>After each round you see a comparison of the summer of 2026 at your place with the mean summer climate of
+    the place you guessed. For this we take the mean temperature and mean precipitation of the summers 1991–2020
+    at the guessed place from the CHELSA data. Only your browser stores your points record; it is not sent to any
+    server.</p>
+
+    <h2>Further details</h2>
+    <ul>
+      <li><b>Normal</b> always means: mean of the summers 1991–2020.</li>
+      <li><b>Precipitation:</b> rain gauges do not catch all precipitation, especially in the mountains. The CHELSA
+      dataset is corrected for this, the MeteoSwiss dataset is not. To make the two datasets comparable, we correct
+      the MeteoSwiss values in the same way (about +3 to +5 % in the lowlands up to +35 % at 2500 m). The amounts in
+      millimetres in the game can therefore differ from the official MeteoSwiss figures; the share of the normal
+      value (in %) is the same, however.</li>
+      <li><b>Hot days</b> (maximum temperature at least 30 °C) and <b>tropical nights</b> (minimum temperature at
+      least 20 °C) are shown for information with the results of the game, because in the summer of 2026 the
+      previous records were far exceeded in many places in Switzerland. The search for analogue regions does not use
+      these quantities, because they vary strongly over short distances, and in many places (for example at higher
+      elevations) most summers have no hot days or tropical nights.</li>
+      <li><b>Hot-dry indicator (bar graphic with the results of the game):</b> for each summer 1961–2026,
+      temperature and precipitation are compared with the summers 1991–2020 at the same place (in standard
+      deviations), added with equal weights and standardised again. High values mean hot and low in precipitation.
+      The indicator is relative to each place’s own normal state. Opposite departures cancel out, which means that
+      a very warm but also very wet summer can look average. The indicator measures neither soil moisture nor
+      damage and does not stand for a return period. The colours are saturated beyond ±2.5 standard deviations;
+      the bar heights show the full values. The indicator is based on the MeteoSwiss grid data (TabsM, RhiresM); we
+      have not quantified possible effects of changes in the station network since 1961.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li><b>One summer, not a climate:</b> the analogue regions show where a summer like 2026 is ordinary today.
+      This is not the same as “your future climate”; warming will go beyond 2026.</li>
+      <li><b>Town and country:</b> the grid data describe the regional climate outside towns. In a town centre, the
+      summer was probably even hotter, especially at night. If at least half of the 1 km cell that you chose in
+      Switzerland (“your place”) is built up (ESA WorldCover), the app points this out.</li>
+      <li><b>Mountains:</b> above about 1500 m, the values are based on few weather stations. On summits and ridges
+      there are often only very small analogue regions, and many of them are dropped because of the 25 km² rule
+      (see above). For such places we can only show distant regions or none at all, and no images.</li>
+      <li><b>CHELSA is not equally good everywhere:</b> for example in the dry western USA (e.g. Utah, Nevada), the
+      data differ clearly from weather stations. Analogue regions there are less certain. We left out three faulty
+      CHELSA precipitation months (June and August 2015, February 2016).</li>
+      <li><b>Effect not studied:</b> we have not studied how such comparisons affect the perception of climate
+      change.</li>
+    </ul>
+
+    <h2>Sources and licences</h2>
+    <ul class="small-list">
+      <li>Climate data for Switzerland: MeteoSwiss, spatial climate analyses TabsM and RhiresM (Open Government
+      Data;
+      <a href="https://opendatadocs.meteoswiss.ch/c-climate-data/c3-ground-based-climate-data" target="_blank" rel="noopener">opendatadocs.meteoswiss.ch</a>).</li>
+      <li>Climate data worldwide: Karger, D. N. et al. (2017): Climatologies at high resolution for the earth's land
+      surface areas. Scientific Data 4, 170122,
+      <a href="https://doi.org/10.1038/sdata.2017.122" target="_blank" rel="noopener">doi:10.1038/sdata.2017.122</a>.
+      Data: Karger, D. N. et al. (2021): Climatologies at high resolution for the earth's land surface areas,
+      CHELSA V2.1. EnviDat,
+      <a href="https://doi.org/10.16904/envidat.228.v2.1" target="_blank" rel="noopener">doi:10.16904/envidat.228.v2.1</a>. CC0.</li>
+      <li>Sigma dissimilarity method: Mahony, C. R., Cannon, A. J., Wang, T., Aitken, S. N. (2017): A closer look
+      at novel climates: new methods and insights at continental to landscape scales. Global Change Biology 23,
+      3934–3955,
+      <a href="https://doi.org/10.1111/gcb.13645" target="_blank" rel="noopener">doi:10.1111/gcb.13645</a>.
+      King, A. D., Harrington, L. J., Hawkins, E. et al. (2024): Emergence of multivariate climate change signals.
+      Environmental Research Letters 19, 094018,
+      <a href="https://doi.org/10.1088/1748-9326/ad677f" target="_blank" rel="noopener">doi:10.1088/1748-9326/ad677f</a>.</li>
+      <li>Land cover: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+      processed by ESA WorldCover consortium (CC BY 4.0;
+      <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank" rel="noopener">doi:10.5281/zenodo.7254221</a>).</li>
+      <li>Regions and countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain).</li>
+      <li>Map of Switzerland and place search: ©swisstopo.</li>
+      <li>Street images and world maps: Google.</li>
+      <li>Map library: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> (BSD licence).</li>
+    </ul>
+  </section>
+</body>
+</html>
