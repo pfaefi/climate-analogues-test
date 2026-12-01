@@ -35,6 +35,7 @@
   "points_many": "{points} punti",
   "play_exit": "Esci",
   "play_loading": "Caricamento delle immagini …",
+  "demo_loading": "Caricamento dei risultati di esempio …",
   "play_error": "Non è stato possibile caricare le immagini. Riprova più tardi.",
   "play_no_images": "Al momento non ci sono immagini stradali disponibili per questo luogo.",
   "guess_open": "Dove sei? Indovina sulla carta",

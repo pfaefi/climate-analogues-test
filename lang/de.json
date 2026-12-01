@@ -37,6 +37,7 @@
   "points_many": "{points} Punkte",
   "play_exit": "Abbrechen",
   "play_loading": "Bilder werden geladen …",
+  "demo_loading": "Beispielresultate werden geladen …",
   "play_error": "Die Bilder konnten nicht geladen werden. Bitte versuche es später nochmals.",
   "play_no_images": "Zu diesem Ort sind zurzeit keine Strassenbilder verfügbar.",
   "guess_open": "Wo bist du? Auf der Karte raten",

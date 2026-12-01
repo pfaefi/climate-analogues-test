@@ -537,6 +537,12 @@ button.play-exit {             /* "button." so that it wins over button.back-to-
   button.play-exit { padding: 6px 11px; }
 }
 
+/* Demo for reviewers (index.html?demo): the note while the example game is loaded. */
+.demo-loading {
+  margin: 3rem 0;
+  text-align: center;
+}
+
 .play-loading {
   position: absolute;
   top: 45%; left: 0; right: 0;

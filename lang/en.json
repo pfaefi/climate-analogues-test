@@ -37,6 +37,7 @@
   "points_many": "{points} points",
   "play_exit": "Quit",
   "play_loading": "Loading images …",
+  "demo_loading": "Loading the example results …",
   "play_error": "The images could not be loaded. Please try again later.",
   "play_no_images": "No street images are available for this place at the moment.",
   "guess_open": "Where are you? Guess on the map",

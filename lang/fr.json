@@ -35,6 +35,7 @@
   "points_many": "{points} points",
   "play_exit": "Quitter",
   "play_loading": "Chargement des images …",
+  "demo_loading": "Chargement des résultats d’exemple …",
   "play_error": "Les images n’ont pas pu être chargées. Réessaie plus tard.",
   "play_no_images": "Aucune image de rue n’est disponible pour ce lieu pour le moment.",
   "guess_open": "Où es-tu ? Devine sur la carte",

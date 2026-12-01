@@ -97,6 +97,8 @@ function initLanguageChoice() {
 }
 
 async function main() {
+  // Demo for reviewers: hide the start screen at once, before the texts are loaded.
+  if (window.APP_SETTINGS.demo) showScreen("demo");
   // The language first: the other modules read it (texts, region names, Google, search).
   window.APP_SETTINGS.language = chooseLanguage();
   document.documentElement.lang = window.APP_SETTINGS.language;
@@ -119,13 +121,17 @@ async function main() {
   document.getElementById("detail-back-button").addEventListener("click", backToResults);
   initPages(showScreen, () => currentScreen);
   offerLogDownload();
-  showScreen("start");
-  // index.html?demo: the results of the example game for Zürich (js/demo.js); if its data
-  // cannot be loaded, the start screen stays.
+  // index.html?demo: the results of the example game for Zürich (js/demo.js), with a short
+  // note instead of the start screen while it loads; if its data cannot be loaded, the start
+  // screen follows.
   if (window.APP_SETTINGS.demo) {
     const demo = await loadDemoGame();
-    if (demo !== null) showResults(demo.place, demo.game);
+    if (demo !== null) {
+      showResults(demo.place, demo.game);
+      return;
+    }
   }
+  showScreen("start");
 }
 
 main();
