@@ -19,15 +19,14 @@
     <h1>Méthodes et limites</h1>
 
     <h2>La question</h2>
-    <p>Où dans le monde la température et les précipitations que tu as vécues en été 2026 à ton lieu en Suisse
-    sont-elles aujourd’hui ordinaires ? Autrement dit : où correspondent-elles aujourd’hui à peu près à la moyenne
+    <p>Où dans le monde la température et les précipitations que tu as vécues en été 2026 à l’endroit choisi en Suisse sont-elles aujourd’hui la norme ? Autrement dit : où correspondent-elles aujourd’hui à peu près à la moyenne
     à long terme ? Pour cela, nous comparons l’été 2026 observé (juin à août) de chaque lieu de Suisse avec les
     étés 1991–2020 de toutes les terres émergées hors des tropiques. Nous utilisons uniquement des données
     mesurées, pas de modèles climatiques ni de scénarios.</p>
 
     <h2>Données</h2>
     <ul>
-      <li><b>Ton lieu :</b> données sur grille de MétéoSuisse (analyses climatologiques spatiales, 1 × 1 km) :
+      <li><b>Ton lieu :</b> analyses spatiales du climat de MétéoSuisse (grille de 1 × 1 km) :
       moyennes mensuelles de la température
       (<a href="https://www.meteoswiss.admin.ch/dam/jcr:33e26211-9937-4f80-80a3-09cfe54663bc/ProdDoc_TabsM.pdf" target="_blank" rel="noopener">TabsM</a>)
       et sommes mensuelles des précipitations
@@ -40,8 +39,7 @@
       somme des précipitations « pr », environ 1 × 1 km ; Karger et al. 2017, 2021 ;
       <a href="https://chelsa-climate.org/datasets/chelsa_monthly" target="_blank" rel="noopener">données</a>),
       étés 1991–2020. Dans l’hémisphère sud, l’été correspond à décembre–février.</li>
-      <li><b>Régions analogues en Suisse et juste au-delà de la frontière :</b> données de MétéoSuisse, car CHELSA
-      est trop chaud d’environ 0,7 °C sur le Plateau suisse ; au bord de cette zone, les deux jeux de données se
+      <li><b>Régions analogues en Suisse et juste au-delà de la frontière :</b> données de MétéoSuisse, car les données CHELSA sont trop chaudes d’environ 0,7 °C sur le Plateau suisse ; au bord de cette zone, les deux jeux de données se
       fondent progressivement l’un dans l’autre sur 5 km.</li>
     </ul>
 
@@ -71,7 +69,7 @@
     groupes ayant un été 2026 presque identique : au sein d’un groupe, la température diffère au plus de 0,1 °C et
     les précipitations d’environ 3 %. La recherche utilise la valeur moyenne du groupe.</p>
 
-    <h2>Les images de rue</h2>
+    <h2>Les images Street View</h2>
     <p>Les images sont des prises de vue Google Street View choisies au hasard dans les régions analogues de ton
     lieu : uniquement des prises de vue officielles de Google, et uniquement de l’été local (juin à septembre,
     dans l’hémisphère sud décembre à mars). Nous n’utilisons que des images autour desquelles moins d’un cinquième
@@ -79,11 +77,10 @@
     apparaissent, mais pas des villes, parce que le climat du lieu y est à peine reconnaissable.</p>
     <p>Chaque manche montre une image d’une autre région. Certaines régions (par exemple aux États-Unis) ont
     beaucoup plus d’images Street View que d’autres. Pour que la sélection reste équilibrée, nous tirons d’abord
-    une région, et seulement ensuite une image dans celle-ci. La chance d’une région est proportionnelle à
+    une région, et seulement ensuite une image dans celle-ci. La probabilité d’une région est proportionnelle à
     √(surface de sa région analogue) × √(nombre de ses images) : les grandes régions et celles qui ont beaucoup
     d’images sont tirées plus souvent, mais moins que ne le voudraient leur surface ou leur nombre d’images. Comme
-    nous voulons te montrer des régions analogues aussi variées que possible, sur différents continents, après
-    chaque manche la chance baisse pour les régions d’un continent déjà apparu (à un cinquième) et pour les
+    nous voulons te montrer des régions analogues aussi variées que possible, sur différents continents, après chaque manche, la probabilité baisse pour les régions d’un continent déjà apparu (à un cinquième) et pour les
     régions situées à moins de 1000 km d’une image déjà montrée (à un dixième). Ton navigateur retient les images
     que tu as déjà vues et évite si possible de les montrer à nouveau lors de tes prochaines parties.</p>
     <p>Il n’y a pas d’images Street View en Chine, mais pour certains lieux en Suisse, il y a bel et bien des
@@ -94,11 +91,10 @@
     lieu de la prise de vue : 5000 × e<sup>−distance / 2000 km</sup>. S’y ajoutent jusqu’à 5000 points climat :
     tous les points si ton estimation se trouve dans n’importe quelle région analogue (en Suisse et autour, à 1 km
     près, ailleurs par blocs d’environ 8 km dont au moins un tiers appartient à une région analogue). En dehors
-    des régions analogues, tu obtiens d’autant moins de points que ton été 2026 s’écarte des étés normaux
-    1991–2020 au lieu que tu as choisi (statistiquement la même dissimilarité sigma que ci-dessus, sur une grille
-    d’environ 8 km, aussi dans les tropiques) : 5000 × e<sup>−(sigma − 0,674)</sup>. En mer, il n’y a pas de points
+    des régions analogues, tu obtiens d’autant moins de points que ton été 2026 s’écarte des étés normaux 1991–2020 à l’endroit de ton estimation (statistiquement la même dissimilarité sigma que ci-dessus, sur une grille
+    d’environ 8 km, aussi sous les tropiques) : 5000 × e<sup>−(sigma − 0,674)</sup>. En mer, il n’y a pas de points
     climat ; une estimation jusqu’à environ 15 km de la côte compte pour la cellule de terre la plus proche.</p>
-    <p>Après chaque manche, tu vois une comparaison de l’été 2026 à ton lieu avec le climat estival moyen du lieu
+    <p>Après chaque manche, tu vois une comparaison de l’été 2026 à l’endroit choisi avec le climat estival moyen du lieu
     de ton estimation. Pour cela, nous prenons la température moyenne et les précipitations moyennes des étés
     1991–2020 à ce lieu dans les données CHELSA. Seul ton navigateur enregistre ton record de points ; il n’est
     transmis à aucun serveur.</p>
@@ -119,21 +115,20 @@
       canicule ni nuits tropicales.</li>
       <li><b>Indicateur chaud-sec (graphique à barres avec les résultats du jeu) :</b> pour chaque été 1961–2026,
       la température et les précipitations sont comparées aux étés 1991–2020 du même lieu (en écarts-types),
-      additionnées avec le même poids et standardisées à nouveau. Des valeurs élevées signifient chaud et pauvre en
-      précipitations. L’indicateur est relatif à l’état normal propre à chaque lieu. Des écarts de sens opposé se
+      additionnées avec le même poids et standardisées à nouveau. Des valeurs élevées indiquent un été chaud et pauvre en précipitations. L’indicateur est relatif à l’état normal propre à chaque lieu. Des écarts de sens opposé se
       compensent, c’est-à-dire qu’un été très chaud, mais aussi très humide, peut paraître moyen. L’indicateur ne
       mesure ni l’humidité du sol ni les dommages et ne correspond à aucune période de retour. Les couleurs sont
       saturées au-delà de ±2,5 écarts-types, les hauteurs des barres montrent les valeurs complètes. L’indicateur
-      repose sur les données sur grille de MétéoSuisse (TabsM, RhiresM) ; nous n’avons pas quantifié les effets
+      repose sur les analyses spatiales du climat de MétéoSuisse (TabsM, RhiresM) ; nous n’avons pas quantifié les effets
       possibles des changements du réseau de mesure depuis 1961.</li>
     </ul>
 
     <h2>Limites</h2>
     <ul>
-      <li><b>Un été, pas un climat :</b> les régions analogues montrent où un été comme 2026 est ordinaire
+      <li><b>Un été, pas un climat :</b> les régions analogues montrent où un été comme 2026 est la norme
       aujourd’hui. Ce n’est pas la même chose que « ton climat de l’avenir » ; le réchauffement ira au-delà de
       2026.</li>
-      <li><b>Ville et campagne :</b> les données sur grille décrivent le climat régional en dehors des villes. Dans
+      <li><b>Ville et campagne :</b> les données de grille décrivent le climat régional en dehors des villes. Dans
       un centre-ville, l’été a probablement été encore plus chaud, surtout la nuit. Si au moins la moitié de la
       cellule de 1 km que tu as choisie en Suisse (« ton lieu ») est bâtie (ESA WorldCover), l’application te le
       signale.</li>
@@ -151,7 +146,7 @@
 
     <h2>Sources et licences</h2>
     <ul class="small-list">
-      <li>Données climatiques pour la Suisse : MétéoSuisse, analyses climatologiques spatiales TabsM et RhiresM
+      <li>Données climatiques pour la Suisse : MétéoSuisse, analyses spatiales du climat TabsM et RhiresM
       (Open Government Data ;
       <a href="https://opendatadocs.meteoswiss.ch/c-climate-data/c3-ground-based-climate-data" target="_blank" rel="noopener">opendatadocs.meteoswiss.ch</a>).</li>
       <li>Données climatiques mondiales : Karger, D. N. et al. (2017) : Climatologies at high resolution for the
@@ -172,7 +167,7 @@
       <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank" rel="noopener">doi:10.5281/zenodo.7254221</a>).</li>
       <li>Régions et pays : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (domaine public).</li>
       <li>Carte de la Suisse et recherche de lieux : ©swisstopo.</li>
-      <li>Images de rue et cartes du monde : Google.</li>
+      <li>Images Street View et cartes du monde : Google.</li>
       <li>Bibliothèque cartographique : <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> (licence BSD).</li>
     </ul>
   </section>

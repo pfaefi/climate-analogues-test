@@ -19,15 +19,14 @@
     <h1>Methods and limitations</h1>
 
     <h2>The question</h2>
-    <p>Where in the world are the temperature and precipitation that you experienced at your place in Switzerland in
-    the summer of 2026 ordinary today? In other words: where do they correspond roughly to the long-term average
+    <p>Where in the world are the temperature and precipitation that you experienced at your location in Switzerland in the summer of 2026 the norm today? In other words: where do they correspond roughly to the long-term average
     today? To answer this, we compare the observed summer of 2026 (June to August) of every place in Switzerland
     with the summers 1991–2020 of all land areas outside the tropics. We use measured data only, no climate models
     or scenarios.</p>
 
     <h2>Data</h2>
     <ul>
-      <li><b>Your place:</b> grid data from MeteoSwiss (spatial climate analyses, 1 × 1 km): monthly mean
+      <li><b>Your location:</b> spatial climate analyses from MeteoSwiss (grid of 1 × 1 km): monthly mean
       temperature
       (<a href="https://www.meteoswiss.admin.ch/dam/jcr:33e26211-9937-4f80-80a3-09cfe54663bc/ProdDoc_TabsM.pdf" target="_blank" rel="noopener">TabsM</a>)
       and monthly precipitation totals
@@ -47,12 +46,12 @@
     <h2>Methods</h2>
     <p>The procedure has two parts. First, we use statistical methods to find the analogue regions. Analogue
     regions are the regions of the world where the summer climate of 2026 at the chosen place in Switzerland
-    (“your place”) corresponds to the long-term average today. In a second step, we choose suitable images from the
+    (“your location”) corresponds to the long-term average today. In a second step, we choose suitable images from the
     analogue regions for the game.</p>
 
     <h2>How we find the analogue regions</h2>
     <p>We look at two quantities: the mean temperature and the precipitation total from June to August. A 1 km cell
-    belongs to an analogue region if the summer of 2026 at your place meets two criteria there:</p>
+    belongs to an analogue region if the summer of 2026 at your location meets two criteria there:</p>
     <ol>
       <li>Temperature and precipitation both lie in the middle half of the local summers 1991–2020 (statistically:
       roughly between the 25th and the 75th percentile).</li>
@@ -68,8 +67,8 @@
     with an almost identical summer of 2026: within a group, the temperature differs by at most 0.1 °C and the
     precipitation by about 3 %. The search uses the mean value of the group.</p>
 
-    <h2>The street images</h2>
-    <p>The images are randomly chosen Google Street View captures from the analogue regions of your place: only
+    <h2>The Street View images</h2>
+    <p>The images are randomly chosen Google Street View captures from the analogue regions of your location: only
     official Google captures, and only from the local summer (June to September, in the southern hemisphere
     December to March). We only use images where less than a fifth of the area within 250 m is built up (data from
     ESA WorldCover). This way villages and hamlets appear, but not towns, because the climate of the place is hardly
@@ -94,7 +93,7 @@
     the place you guessed (statistically the same sigma dissimilarity as above, on a grid of about 8 km, also in
     the tropics): 5000 × e<sup>−(sigma − 0.674)</sup>. There are no climate points in the sea; a guess up to about
     15 km off the coast counts for the nearest land cell.</p>
-    <p>After each round you see a comparison of the summer of 2026 at your place with the mean summer climate of
+    <p>After each round you see a comparison of the summer of 2026 at your location with the mean summer climate of
     the place you guessed. For this we take the mean temperature and mean precipitation of the summers 1991–2020
     at the guessed place from the CHELSA data. Only your browser stores your points record; it is not sent to any
     server.</p>
@@ -124,11 +123,11 @@
 
     <h2>Limitations</h2>
     <ul>
-      <li><b>One summer, not a climate:</b> the analogue regions show where a summer like 2026 is ordinary today.
+      <li><b>One summer, not a climate:</b> the analogue regions show where a summer like 2026 is the norm today.
       This is not the same as “your future climate”; warming will go beyond 2026.</li>
       <li><b>Town and country:</b> the grid data describe the regional climate outside towns. In a town centre, the
       summer was probably even hotter, especially at night. If at least half of the 1 km cell that you chose in
-      Switzerland (“your place”) is built up (ESA WorldCover), the app points this out.</li>
+      Switzerland (“your location”) is built up (ESA WorldCover), the app points this out.</li>
       <li><b>Mountains:</b> above about 1500 m, the values are based on few weather stations. On summits and ridges
       there are often only very small analogue regions, and many of them are dropped because of the 25 km² rule
       (see above). For such places we can only show distant regions or none at all, and no images.</li>
@@ -162,7 +161,7 @@
       <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank" rel="noopener">doi:10.5281/zenodo.7254221</a>).</li>
       <li>Regions and countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain).</li>
       <li>Map of Switzerland and place search: ©swisstopo.</li>
-      <li>Street images and world maps: Google.</li>
+      <li>Street View images and world maps: Google.</li>
       <li>Map library: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> (BSD licence).</li>
     </ul>
   </section>
