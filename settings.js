@@ -7,9 +7,10 @@ const RUNS_LOCALLY = ["localhost", "127.0.0.1"].includes(window.location.hostnam
 
 window.APP_SETTINGS = {
   // Languages offered in the dropdown of the start screen (app_plan.md §27; texts in
-  // lang/<language>.json, missing texts stay German). Until the translations exist, the other
-  // languages are offered only on this PC; with one language the dropdown is hidden.
-  languages: RUNS_LOCALLY ? ["de", "fr", "it", "en"] : ["de"],
+  // lang/<language>.json, missing texts stay German). All four also on the public test site
+  // since 2026-12-01 (user: native speakers read the drafts there; same behaviour as locally,
+  // incl. the browser language). With one language the dropdown is hidden.
+  languages: ["de", "fr", "it", "en"],
 
   // Language of this visit: set at start by chooseLanguage() in js/i18n.js (address ?lang=xx,
   // earlier choice, browser language, else German). Read it, do not set it here.
